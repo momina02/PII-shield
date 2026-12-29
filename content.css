@@ -1,0 +1,152 @@
+/* content.css — styles for the UI pieces content.js injects onto the page.
+   Prefixed with "pii-shield-" everywhere so we never clash with the host
+   site's own CSS classes. Palette: a muted amber for attention, no harsh
+   reds — the goal is "noticed, not alarming." */
+
+.pii-shield-banner {
+  position: absolute;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: min(90vw, 480px);
+  background: #1b1e24;
+  border: 1px solid #3a3122;
+  color: #e2a331;
+  font: 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 7px 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  animation: pii-shield-fade-in 0.12s ease-out;
+}
+
+@keyframes pii-shield-fade-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pii-shield-summary {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.pii-shield-summary::before {
+  content: "●";
+  color: #e2a331;
+  margin-right: 6px;
+  font-size: 9px;
+  vertical-align: middle;
+}
+
+.pii-shield-btn,
+.pii-shield-select-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #e2a331;
+  color: #15171c;
+  transition: background 0.12s ease;
+  white-space: nowrap;
+}
+
+.pii-shield-btn:hover,
+.pii-shield-select-btn:hover {
+  background: #f0b64a;
+}
+
+/* Second button in a banner (e.g. "Send anyway") reads as a quieter,
+   secondary action rather than competing with the primary one. */
+.pii-shield-btn:nth-of-type(2) {
+  background: transparent;
+  color: #b4b8c2;
+  border: 1px solid #3a3f4a;
+}
+.pii-shield-btn:nth-of-type(2):hover {
+  background: #23262d;
+}
+
+.pii-shield-select-btn {
+  position: absolute;
+  z-index: 999999;
+  background: #e2a331;
+  color: #15171c;
+}
+
+/* The "mirror" overlay that sits exactly on top of a textarea/contenteditable
+   box, so we can color just the matched PII inline instead of only showing
+   a separate summary banner. See content.js section 6 for how this works. */
+.pii-shield-overlay {
+  position: absolute;
+  z-index: 999997; /* above the real input's background, below banners/buttons */
+  pointer-events: none; /* clicks/typing pass straight through to the real box */
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: transparent;
+  display: none;
+}
+
+.pii-shield-mark {
+  color: inherit;
+  border-radius: 2px;
+  cursor: help;
+  pointer-events: auto; /* re-enable hover/click just for this span, overriding the overlay's none */
+}
+
+/* Highlight mode: fuller treatment, since you're meant to notice and decide. */
+.pii-shield-mark-full {
+  background: rgba(226, 163, 49, 0.35);
+  text-decoration: underline;
+  text-decoration-color: #e2a331;
+}
+
+/* Auto mode: just an underline — informational only, nothing to decide. */
+.pii-shield-mark-subtle {
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #8b8f99;
+}
+
+/* Hover tooltip for a single highlighted span */
+.pii-shield-tooltip {
+  position: absolute;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1b1e24;
+  border: 1px solid #3a3f4a;
+  color: #e5e7eb;
+  font: 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 5px 8px;
+  border-radius: 7px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+
+.pii-shield-tt-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #e2a331;
+  color: #15171c;
+}
+.pii-shield-tt-btn:hover {
+  background: #f0b64a;
+}
+.pii-shield-tt-btn-secondary {
+  background: transparent;
+  color: #b4b8c2;
+  border: 1px solid #3a3f4a;
+}
+.pii-shield-tt-btn-secondary:hover {
+  background: #23262d;
+}

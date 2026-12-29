@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "PII Shield for AI Chats",
+  "version": "1.0",
+  "description": "Detects and masks sensitive info (names, emails, phone numbers, card numbers, API keys and more) before you send it to an AI chat.",
+  "permissions": [
+    "storage",
+    "clipboardWrite",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://www.meta.ai/*",
+        "https://chat.deepseek.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://copilot.com/*",
+        "https://www.perplexity.ai/*",
+        "https://chat.mistral.ai/*",
+        "https://grok.com/*",
+        "https://poe.com/*",
+        "https://huggingface.co/chat/*",
+        "https://aistudio.google.com/*",
+        "https://console.anthropic.com/*",
+        "https://platform.claude.com/*",
+        "https://console.x.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://kimi.com/*",
+        "https://www.kimi.com/*",
+        "https://duck.ai/*",
+        "https://platform.openai.com/*",
+        "https://console.mistral.ai/*",
+        "https://console.groq.com/*",
+        "https://build.nvidia.com/*",
+        "https://ai.azure.com/*",
+        "https://www.doubao.com/*",
+        "https://yiyan.baidu.com/*",
+        "https://chat.baidu.com/*",
+        "https://wenxin.baidu.com/*",
+        "https://yuanbao.tencent.com/*",
+        "https://chatglm.cn/*",
+        "https://kagi.com/*",
+        "https://assistant.kagi.com/*",
+        "https://notebooklm.google.com/*",
+        "https://notebook.google.com/*",
+        "https://consensus.app/*",
+        "https://elicit.com/*",
+        "https://scite.ai/*",
+        "https://openrouter.ai/*",
+        "https://character.ai/*",
+        "https://janitorai.com/*"
+      ],
+      "js": [
+        "patterns.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "128": "icons/icon128.png"
+  }
+}

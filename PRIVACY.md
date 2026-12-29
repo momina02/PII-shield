@@ -6,7 +6,7 @@ PII Shield for AI Chats ("PII Shield") is a Chrome extension. It warns you befor
 
 ## What PII Shield reads
 
-When you type or paste into the message box on a supported AI chat website, PII Shield reads that text to look for sensitive ifnformation. This text can contain personal information, financial information, passwords or keys, and anything else you write in your messages.
+When you type or paste into the message box on a supported AI chat website, PII Shield reads that text to look for sensitive information. This text can contain personal information, financial information, passwords or keys, and anything else you write in your messages.
 
 ## Where your text is processed
 
